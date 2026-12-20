@@ -1,0 +1,154 @@
+<div class="cabecera-pagina">
+  <div>
+    <h1>Reporte de ventas</h1>
+    <p>Consulta los envíos registrados e imprime sus guías y facturas.</p>
+  </div>
+  <a class="boton primario" routerLink="/envios/registro">
+    <app-icono nombre="plus" [tamano]="18" /> Nuevo envío
+  </a>
+</div>
+
+<section
+  class="tarjeta"
+  aria-label="Ventas registradas"
+  [attr.aria-busy]="reporte.ventas.isLoading()"
+>
+  <div class="herramientas">
+    <div class="buscador">
+      <app-icono nombre="search" [tamano]="18" />
+      <input
+        #busqueda
+        type="text"
+        role="searchbox"
+        aria-label="Buscar por guía, ciudad o dirección"
+        placeholder="Buscar por guía, ciudad o dirección"
+        [value]="reporte.busqueda()"
+        (input)="reporte.buscar(busqueda.value)"
+      />
+      @if (reporte.busqueda()) {
+        <button
+          type="button"
+          aria-label="Limpiar búsqueda"
+          (click)="reporte.buscar(''); busqueda.focus()"
+        >
+          <app-icono nombre="x" [tamano]="16" />
+        </button>
+      }
+    </div>
+    <button
+      class="boton actualizar"
+      type="button"
+      (click)="reporte.ventas.reload()"
+      [disabled]="reporte.ventas.isLoading()"
+      aria-label="Actualizar ventas"
+      title="Actualizar ventas"
+    >
+      <app-icono nombre="refresh-cw" [tamano]="16" /><span>Actualizar</span>
+    </button>
+  </div>
+
+  @if (reporte.ventas.error(); as error) {
+    <div class="aviso-error" role="alert">{{ error.message }}</div>
+  } @else if (reporte.ventas.isLoading()) {
+    <div class="estado" role="status">Consultando ventas…</div>
+  } @else if (!reporte.cantidad()) {
+    <div class="estado" role="status">
+      <app-icono nombre="inbox" [tamano]="32" />
+      @if (reporte.busqueda().trim()) {
+        <strong>Sin resultados para esta búsqueda</strong>
+        <button class="boton" type="button" (click)="reporte.buscar('')">
+          Ver todas las ventas
+        </button>
+      } @else {
+        <strong>Aún no hay ventas registradas</strong>
+        <span>Cuando confirmes el primer envío, lo verás aquí.</span>
+      }
+    </div>
+  } @else {
+    <table aria-label="Ventas por número de guía">
+      <thead>
+        <tr>
+          <th scope="col">N.º de guía</th>
+          <th scope="col">Origen</th>
+          <th scope="col">Destino</th>
+          <th scope="col" class="numero">Peso</th>
+          <th scope="col" class="numero">Valor declarado</th>
+          <th scope="col" class="numero">Total</th>
+          <th scope="col" class="numero">Acciones</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (venta of reporte.filas(); track venta.numeroRemesa) {
+          <tr>
+            <th scope="row" class="guia">
+              <span>{{ venta.numeroRemesa }}</span>
+              <time [attr.datetime]="venta.fechaRegistro">
+                {{ venta.fechaRegistro | date: 'dd MMM yyyy' : '-0500' }}
+              </time>
+            </th>
+            <td data-campo="Origen" class="lugar">
+              {{ venta.ciudadOrigen }}<small>{{ venta.direccionOrigen }}</small>
+            </td>
+            <td data-campo="Destino" class="lugar">
+              {{ venta.ciudadDestino }}<small>{{ venta.direccionDestino }}</small>
+            </td>
+            <td data-campo="Peso" class="numero">{{ venta.peso | number: '1.0-3' }} kg</td>
+            <td data-campo="Valor declarado" class="numero">
+              {{ venta.valorDeclarado | monedaCop }}
+            </td>
+            <td data-campo="Total" class="numero">
+              <strong>{{ venta.total | monedaCop }}</strong>
+            </td>
+            <td class="acciones">
+              <div>
+                <a
+                  class="boton"
+                  [routerLink]="['/documentos/guia', venta.numeroRemesa]"
+                  [attr.aria-label]="'Imprimir Guía ' + venta.numeroRemesa"
+                >
+                  <app-icono nombre="printer" [tamano]="15" /> Imprimir Guía
+                </a>
+                <a
+                  class="boton"
+                  [routerLink]="['/documentos/factura', venta.numeroRemesa]"
+                  [attr.aria-label]="'Imprimir Factura de la guía ' + venta.numeroRemesa"
+                >
+                  <app-icono nombre="file-text" [tamano]="15" /> Imprimir Factura
+                </a>
+              </div>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+    <footer>
+      <span aria-live="polite">
+        {{ reporte.inicio() + 1 }}–{{ reporte.inicio() + reporte.filas().length }} de
+        {{ reporte.cantidad() }} {{ reporte.cantidad() === 1 ? 'venta' : 'ventas' }}
+      </span>
+      @if (reporte.paginas() > 1) {
+        <nav aria-label="Páginas de ventas">
+          <button
+            type="button"
+            class="boton"
+            aria-label="Página anterior"
+            [disabled]="reporte.pagina() === 1"
+            (click)="reporte.irAPagina(reporte.pagina() - 1)"
+          >
+            <app-icono nombre="chevron-left" [tamano]="16" />
+          </button>
+          {{ reporte.pagina() }} / {{ reporte.paginas() }}
+          <button
+            type="button"
+            class="boton"
+            aria-label="Página siguiente"
+            [disabled]="reporte.pagina() === reporte.paginas()"
+            (click)="reporte.irAPagina(reporte.pagina() + 1)"
+          >
+            <app-icono nombre="chevron-right" [tamano]="16" />
+          </button>
+        </nav>
+      }
+    </footer>
+  }
+</section>

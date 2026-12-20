@@ -1,0 +1,17 @@
+@media print {
+  :root,
+  body {
+    background: white !important;
+    color: #111;
+  }
+  .no-imprimir {
+    display: none !important;
+  }
+  .tarjeta {
+    box-shadow: none;
+  }
+  @page {
+    margin: 12mm;
+    size: auto;
+  }
+}

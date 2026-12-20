@@ -1,0 +1,37 @@
+<app-datos-persona titulo="Titular · Remitente" [persona]="factura().titular" />
+
+@let valores = factura().liquidacion;
+<table aria-label="Liquidación de la venta">
+  <thead>
+    <tr>
+      <th scope="col">Concepto</th>
+      <th scope="col">Importe (COP)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <th scope="row">Valor bruto por peso</th>
+      <td>{{ valores.valorBruto | monedaCop }}</td>
+    </tr>
+    <tr>
+      <th scope="row">
+        Recargo por valor declarado ({{ valores.porcentajeRecargo | number: '1.0-6' }} %)
+      </th>
+      <td>{{ valores.recargo | monedaCop }}</td>
+    </tr>
+    <tr class="subtotal">
+      <th scope="row">Subtotal</th>
+      <td>{{ valores.subtotal | monedaCop }}</td>
+    </tr>
+    <tr>
+      <th scope="row">IVA ({{ valores.porcentajeIva | number: '1.0-6' }} %)</th>
+      <td>{{ valores.iva | monedaCop }}</td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <th scope="row">Total a pagar</th>
+      <td>{{ valores.total | monedaCop }}</td>
+    </tr>
+  </tfoot>
+</table>

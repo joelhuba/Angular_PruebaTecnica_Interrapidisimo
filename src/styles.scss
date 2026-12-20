@@ -1,0 +1,155 @@
+@use './estilos/tipografia';
+@use './estilos/formularios';
+@use './estilos/impresion';
+
+:root {
+  --primario: #18191a;
+  --primario-activo: #3a3b3c;
+  --enlace: #2569b3;
+  --texto: #18191a;
+  --muted: #5f6368;
+  --borde: #e0e0e0;
+  --fondo: #f0f0f0;
+  --titulo: 'Manrope', sans-serif;
+  --error: #b33135;
+  color: var(--texto);
+  background: var(--fondo);
+  font:
+    16px/1.45 'DM Sans',
+    sans-serif;
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+}
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+body,
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3 {
+  font-family: var(--titulo);
+  letter-spacing: -0.035em;
+  line-height: 1.22;
+}
+h1 {
+  font-size: clamp(1.65rem, 2.5vw, 2rem);
+  font-weight: 800;
+}
+h2 {
+  font-size: 1.12rem;
+  font-weight: 780;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+}
+button:disabled {
+  cursor: not-allowed;
+}
+:focus-visible {
+  outline: 3px solid var(--enlace);
+  outline-offset: 3px;
+}
+.boton {
+  background: #fff;
+  border: 1px solid #d0d0d0;
+  color: var(--texto);
+  border-radius: 8px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  min-height: 42px;
+  padding: 9px 16px;
+  line-height: 1.35;
+  font-size: 14px;
+  font-weight: 680;
+  transition:
+    box-shadow 0.18s,
+    background 0.18s,
+    border-color 0.18s;
+}
+.boton:hover:not(:disabled) {
+  border-color: #8f8f8f;
+  background: #f5f5f5;
+}
+.boton.primario {
+  background: var(--primario);
+  color: white;
+  border-color: transparent;
+}
+.boton.primario:hover:not(:disabled) {
+  background: var(--primario-activo);
+  color: white;
+  border-color: transparent;
+}
+.boton:disabled {
+  opacity: 0.55;
+}
+.tarjeta {
+  background: white;
+  border: 1px solid var(--borde);
+  border-radius: 16px;
+  box-shadow: 0 3px 9px #00000008;
+}
+.cabecera-pagina {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 24px;
+}
+.cabecera-pagina p {
+  color: var(--muted);
+  font-size: 15px;
+  margin-top: 6px;
+}
+.aviso-error {
+  border-radius: 10px;
+  background: #fff1ef;
+  border: 1px solid #f8d6d3;
+  color: #a1282e;
+  padding: 12px 15px;
+  font-size: 14px;
+  line-height: 1.45;
+}
+.girando {
+  animation: giro 1s linear infinite;
+}
+@keyframes giro {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+@media (max-width: 640px) {
+  .cabecera-pagina {
+    margin-bottom: 18px;
+  }
+  .cabecera-pagina p {
+    font-size: 14px;
+  }
+}

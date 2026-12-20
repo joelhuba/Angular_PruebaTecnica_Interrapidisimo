@@ -1,0 +1,42 @@
+<div class="cabecera-pagina">
+  <div>
+    <h1>Nuevo envío</h1>
+    <p>Completa los datos del envío para calcular la tarifa y generar la guía.</p>
+  </div>
+  <span class="obligatorios"><span class="obligatorio">*</span> Campos obligatorios</span>
+</div>
+@if (estado.cargaFallida()) {
+  <div class="aviso-error" role="alert">
+    {{ estado.cargaFallida() }}
+    <button type="button" class="boton" (click)="estado.cargar()">Reintentar</button>
+  </div>
+}
+<form [formGroup]="estado.formulario" (ngSubmit)="confirmar()" novalidate>
+  <fieldset [disabled]="estado.guardando() || estado.cargando() || !!estado.cargaFallida()">
+    @for (persona of personas; track persona.clave) {
+      <section class="tarjeta">
+        <h2>
+          <span class="icono"><app-icono [nombre]="persona.icono" [tamano]="19" /></span>
+          {{ persona.titulo }}
+          <small>{{ persona.indicacion }}</small>
+        </h2>
+        <app-datos-participante
+          [formulario]="estado.controles[persona.clave]"
+          [ciudades]="estado.ciudades()"
+          [errores]="estado.erroresDe(persona.clave)"
+          [prefijo]="persona.clave"
+        />
+      </section>
+    }
+    <section class="tarjeta paquete">
+      <h2>
+        <span class="icono"><app-icono nombre="package" /></span>Datos del paquete
+      </h2>
+      <app-datos-paquete
+        [formulario]="estado.controles.paquete"
+        [errores]="estado.erroresDe('paquete')"
+      />
+    </section>
+  </fieldset>
+  <app-resumen-liquidacion />
+</form>

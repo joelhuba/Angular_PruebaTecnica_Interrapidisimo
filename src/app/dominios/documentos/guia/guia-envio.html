@@ -1,0 +1,32 @@
+<div class="participantes">
+  <app-datos-persona titulo="Remitente · Origen" [persona]="guia().remitente" />
+  <app-datos-persona titulo="Destinatario · Destino" [persona]="guia().destinatario" />
+</div>
+
+@let paquete = guia().paquete;
+<section>
+  <h2>Datos del paquete</h2>
+  <dl>
+    <div>
+      <dt>Peso</dt>
+      <dd>{{ paquete.peso | number: '1.0-3' }} kg</dd>
+    </div>
+    <div>
+      <dt>Volumen</dt>
+      <dd>{{ guia().liquidacion.volumen | number: '1.0-9' }} m³</dd>
+    </div>
+    <div>
+      <dt>Largo × ancho × alto</dt>
+      <dd>
+        {{ paquete.largo | number: '1.0-3' }} × {{ paquete.ancho | number: '1.0-3' }} ×
+        {{ paquete.alto | number: '1.0-3' }} m
+      </dd>
+    </div>
+    <div>
+      <dt>Valor declarado</dt>
+      <dd>{{ paquete.valorDeclarado | monedaCop }} COP</dd>
+    </div>
+  </dl>
+</section>
+
+<app-codigo-barras [numero]="guia().numeroRemesa" />

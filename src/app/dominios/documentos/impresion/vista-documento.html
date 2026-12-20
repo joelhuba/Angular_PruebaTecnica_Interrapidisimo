@@ -1,0 +1,44 @@
+<div class="acciones no-imprimir">
+  <a
+    class="volver"
+    [routerLink]="desdeVenta() ? ['/envios/resultado', remesa()] : ['/reportes/ventas']"
+  >
+    <app-icono nombre="arrow-left" [tamano]="18" />
+    {{ desdeVenta() ? 'Volver a la venta' : 'Volver al reporte' }}
+  </a>
+  @if (documento.hasValue()) {
+    <button type="button" class="boton primario" (click)="imprimir()">
+      <app-icono nombre="printer" [tamano]="18" />
+      {{ tipo === 'guia' ? 'Imprimir guía' : 'Imprimir factura' }}
+    </button>
+  }
+</div>
+
+@if (documento.error(); as error) {
+  <div class="aviso-error" role="alert">
+    {{ error.message }}
+    <button class="boton" type="button" (click)="documento.reload()">Reintentar</button>
+  </div>
+} @else if (documento.value(); as doc) {
+  <article class="tarjeta">
+    <header>
+      <app-marca />
+      <time [attr.datetime]="doc.datos.fechaRegistro">
+        {{ doc.datos.fechaRegistro | date: 'dd MMM yyyy, HH:mm' : '-0500' }} COT
+      </time>
+    </header>
+    <div class="encabezado">
+      <h1>{{ doc.tipo === 'guia' ? 'Guía de envío' : 'Factura de venta' }}</h1>
+      <div>
+        Remesa <strong>{{ doc.datos.numeroRemesa }}</strong>
+      </div>
+    </div>
+    @if (doc.tipo === 'guia') {
+      <app-guia-envio [guia]="doc.datos" />
+    } @else {
+      <app-factura-venta [factura]="doc.datos" />
+    }
+  </article>
+} @else {
+  <div class="carga" role="status">Consultando el documento…</div>
+}

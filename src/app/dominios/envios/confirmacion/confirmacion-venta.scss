@@ -1,0 +1,64 @@
+section {
+  max-width: 595px;
+  margin: clamp(10px, 6vh, 60px) auto;
+  padding: clamp(20px, 4vw, 46px);
+  text-align: center;
+}
+.exito {
+  width: 62px;
+  height: 62px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  margin: 0 auto 22px;
+  background: #e2f8ef;
+  color: #08835c;
+}
+p {
+  margin: 12px auto;
+  color: var(--muted);
+}
+p app-icono {
+  margin-inline: 8px;
+}
+.datos,
+.acciones {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+.datos {
+  margin: 27px auto 20px;
+  background: var(--fondo);
+  padding: 18px 0;
+  border-radius: 12px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.datos strong {
+  display: block;
+  margin-top: 4px;
+  font-size: 21px;
+  color: var(--texto);
+}
+.datos div + div {
+  border-left: 1px solid var(--borde);
+}
+.primario {
+  width: 100%;
+  margin-block: 14px 22px;
+}
+.reporte {
+  font-size: 14px;
+  font-weight: 650;
+  color: var(--enlace);
+}
+@media (max-width: 520px) {
+  .acciones,
+  .datos {
+    grid-template-columns: 1fr;
+  }
+  .datos div + div {
+    border: 0;
+  }
+}

@@ -1,0 +1,37 @@
+:host {
+  display: block;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.datos {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.direccion {
+  grid-column: 1 / -1;
+}
+
+.campo {
+  min-width: 0;
+}
+
+select.sin-seleccion {
+  color: var(--muted);
+}
+
+option {
+  color: var(--texto);
+}
+
+[aria-invalid='true'] {
+  border-color: var(--error, #c8344b);
+}
+
+@container (max-width: 335px) {
+  .datos {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

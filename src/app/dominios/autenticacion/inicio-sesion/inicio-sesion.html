@@ -1,0 +1,77 @@
+<main>
+  <div class="acceso">
+    <app-marca />
+    <form [formGroup]="formulario" (ngSubmit)="ingresar()" (input)="error.set('')" novalidate>
+      <h1>Iniciar sesión</h1>
+      <p class="introduccion">Ingresa tus credenciales para gestionar los envíos.</p>
+      @if (error()) {
+        <div role="alert" class="aviso-error">{{ error() }}</div>
+      } @else if (sesion.expirada()) {
+        <div role="status" class="aviso-error">
+          Tu sesión expiró. Ingresa de nuevo para continuar.
+        </div>
+      }
+      @let usuario = formulario.controls.usuario;
+      @let clave = formulario.controls.contrasena;
+      <div class="campo">
+        <label for="usuario">Usuario</label>
+        <div class="control">
+          <app-icono nombre="user-round" />
+          <input
+            id="usuario"
+            autocomplete="username"
+            formControlName="usuario"
+            maxlength="100"
+            placeholder="Ingresa tu usuario"
+            required
+            autocapitalize="none"
+            spellcheck="false"
+            [attr.aria-invalid]="usuario.touched && usuario.invalid"
+            aria-describedby="error-usuario"
+          />
+        </div>
+        @if (usuario.touched && usuario.invalid) {
+          <span class="error-campo" id="error-usuario">El usuario es obligatorio.</span>
+        }
+      </div>
+      <div class="campo">
+        <label for="contrasena">Contraseña</label>
+        <div class="control">
+          <app-icono nombre="lock-keyhole" />
+          <input
+            id="contrasena"
+            [type]="visible() ? 'text' : 'password'"
+            formControlName="contrasena"
+            maxlength="256"
+            autocomplete="current-password"
+            placeholder="Ingresa tu contraseña"
+            required
+            [attr.aria-invalid]="clave.touched && clave.invalid"
+            aria-describedby="error-contrasena"
+          />
+          <button
+            type="button"
+            [attr.aria-label]="visible() ? 'Ocultar contraseña' : 'Mostrar contraseña'"
+            [attr.aria-pressed]="visible()"
+            (click)="visible.set(!visible())"
+          >
+            <app-icono [nombre]="visible() ? 'eye-off' : 'eye'" />
+          </button>
+        </div>
+        @if (clave.touched && clave.invalid) {
+          <span class="error-campo" id="error-contrasena">La contraseña es obligatoria.</span>
+        }
+      </div>
+      <button type="submit" class="boton primario" [disabled]="ingresando()">
+        {{ ingresando() ? 'Ingresando…' : 'Ingresar' }}
+        <app-icono
+          [nombre]="ingresando() ? 'loader-circle' : 'arrow-right'"
+          [class.girando]="ingresando()"
+        />
+      </button>
+    </form>
+    <footer>
+      <app-icono nombre="shield-check" [tamano]="17" /> Acceso exclusivo para personal autorizado
+    </footer>
+  </div>
+</main>

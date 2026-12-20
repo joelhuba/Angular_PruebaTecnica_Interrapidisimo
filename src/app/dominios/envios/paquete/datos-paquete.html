@@ -1,0 +1,30 @@
+<div class="medidas" [formGroup]="formulario()">
+  @for (campo of campos; track campo.clave) {
+    @let id = 'paquete-' + campo.clave;
+    @let mensaje = error(campo.clave);
+    <div class="campo" [class.importe]="campo.clave === 'valorDeclarado'">
+      <label [for]="id">
+        {{ campo.etiqueta }} <span class="obligatorio" aria-hidden="true">*</span>
+      </label>
+      <div class="entrada">
+        <input
+          [id]="id"
+          type="text"
+          inputmode="decimal"
+          autocomplete="off"
+          [formControlName]="campo.clave"
+          [appFormato]="campo.patron"
+          decimal
+          [placeholder]="campo.ejemplo"
+          aria-required="true"
+          [attr.aria-invalid]="!!mensaje"
+          [attr.aria-describedby]="id + '-unidad' + (mensaje ? ' ' + id + '-error' : '')"
+        />
+        <span [id]="id + '-unidad'" class="unidad">{{ campo.unidad }}</span>
+      </div>
+      @if (mensaje) {
+        <span class="error-campo" [id]="id + '-error'" role="alert">{{ mensaje }}</span>
+      }
+    </div>
+  }
+</div>

@@ -1,0 +1,112 @@
+header {
+  background: white;
+  border-bottom: 1px solid var(--borde);
+}
+.ancho {
+  max-width: 1416px;
+  margin: auto;
+  padding-inline: clamp(22px, 4vw, 58px);
+}
+.superior,
+nav,
+nav a,
+.sesion,
+button,
+.avatar {
+  display: flex;
+  align-items: center;
+}
+.superior {
+  gap: clamp(32px, 6vw, 110px);
+}
+nav {
+  gap: 28px;
+}
+nav a {
+  gap: 9px;
+  height: 76px;
+  border-bottom: 3px solid transparent;
+  padding: 3px 6px 0;
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 650;
+}
+nav a.activo,
+nav a:hover {
+  color: var(--primario);
+  border-color: currentColor;
+}
+.sesion {
+  margin-left: auto;
+  gap: 10px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.usuario {
+  text-transform: capitalize;
+}
+.avatar {
+  width: 34px;
+  height: 34px;
+  justify-content: center;
+  border-radius: 50%;
+  color: var(--primario);
+  background: var(--fondo);
+}
+button {
+  color: var(--muted);
+  padding: 5px 4px 5px 20px;
+  border: 0;
+  border-left: 1px solid var(--borde);
+  background: none;
+  margin-left: 10px;
+}
+button:hover {
+  color: var(--primario);
+}
+main {
+  padding-block: 30px 48px;
+}
+@media (max-width: 870px) {
+  .superior {
+    flex-wrap: wrap;
+    gap: 10px;
+    padding-top: 14px;
+  }
+  nav {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 16px;
+  }
+  nav a {
+    height: 46px;
+    font-size: 13px;
+    gap: 5px;
+  }
+  main {
+    padding-block: 20px;
+  }
+}
+@media (max-width: 580px) {
+  .ancho {
+    padding-inline: 14px;
+  }
+  .avatar,
+  .usuario {
+    display: none;
+  }
+  button {
+    padding-left: 10px;
+    border: 0;
+    margin-left: 0;
+  }
+}
+@media print {
+  main.ancho {
+    padding: 0;
+    max-width: none;
+    width: 100%;
+    margin: 0;
+  }
+}

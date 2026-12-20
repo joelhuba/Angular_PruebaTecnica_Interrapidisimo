@@ -1,0 +1,103 @@
+main {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.acceso {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(100%, 544px);
+  padding: 44px 80px 36px;
+  background: white;
+  border-radius: 16px;
+}
+form {
+  width: 100%;
+  padding: 28px 0 32px;
+}
+h1 {
+  font-size: 1.6rem;
+  text-align: center;
+}
+.introduccion {
+  text-align: center;
+  color: var(--muted);
+  margin-top: 10px;
+  margin-bottom: 35px;
+  font-size: 16px;
+}
+.aviso-error {
+  margin-bottom: 22px;
+}
+.campo {
+  gap: 8px;
+  margin-bottom: 22px;
+}
+.campo label {
+  font-size: 14px;
+  color: var(--texto);
+}
+.control {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+.control app-icono {
+  color: var(--muted);
+}
+.control > app-icono {
+  position: absolute;
+  left: 16px;
+  pointer-events: none;
+}
+.control:focus-within > app-icono {
+  color: var(--primario);
+}
+.control input {
+  height: 53px;
+  padding-inline: 47px;
+  font-size: 15px;
+  border-radius: 8px;
+}
+.control button {
+  display: grid;
+  place-items: center;
+  border: none;
+  background: none;
+  position: absolute;
+  right: 7px;
+  width: 39px;
+  height: 39px;
+  border-radius: 8px;
+}
+.control button:hover {
+  background: var(--fondo);
+}
+.primario {
+  height: 53px;
+  width: 100%;
+  margin-top: 10px;
+  font-size: 16px;
+  gap: 12px;
+}
+footer {
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 13px;
+}
+@media (max-width: 600px) {
+  main {
+    padding: 16px;
+  }
+  .acceso {
+    padding: 32px 24px 24px;
+  }
+  .control input {
+    font-size: 16px;
+  }
+}

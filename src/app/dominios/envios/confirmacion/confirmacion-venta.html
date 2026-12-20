@@ -1,0 +1,43 @@
+<section class="tarjeta">
+  @if (consulta.error(); as error) {
+    <div role="alert" class="aviso-error">{{ error.message }}</div>
+    <button class="boton" type="button" (click)="consulta.reload()">Reintentar</button>
+  } @else if (consulta.value(); as envio) {
+    <div class="exito"><app-icono nombre="check" [tamano]="32" /></div>
+    <h1>Envío registrado</h1>
+    <p>
+      {{ envio.remitente.ciudad }} <app-icono nombre="arrow-right" [tamano]="16" />
+      {{ envio.destinatario.ciudad }}
+    </p>
+    <div class="datos">
+      <div>
+        Número de remesa<strong>{{ envio.numeroRemesa }}</strong>
+      </div>
+      <div>
+        Total pagado<strong>{{ envio.liquidacion.total | monedaCop }}</strong>
+      </div>
+    </div>
+    <div class="acciones">
+      <a
+        class="boton"
+        [routerLink]="['/documentos/guia', envio.numeroRemesa]"
+        [queryParams]="{ origen: 'venta' }"
+      >
+        <app-icono nombre="printer" [tamano]="18" /> Imprimir remesa
+      </a>
+      <a
+        class="boton"
+        [routerLink]="['/documentos/factura', envio.numeroRemesa]"
+        [queryParams]="{ origen: 'venta' }"
+      >
+        <app-icono nombre="file-text" [tamano]="18" /> Generar factura
+      </a>
+    </div>
+  } @else {
+    <p role="status">Consultando la remesa {{ numero }}…</p>
+  }
+  <a class="boton primario" routerLink="/envios/registro"
+    ><app-icono nombre="plus" [tamano]="18" /> Nuevo envío</a
+  >
+  <a class="reporte" routerLink="/reportes/ventas">Ver reporte de ventas</a>
+</section>

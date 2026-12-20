@@ -1,0 +1,241 @@
+.tarjeta {
+  overflow: hidden;
+}
+
+.herramientas,
+footer,
+nav,
+.buscador,
+.acciones div {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.herramientas,
+footer {
+  justify-content: space-between;
+  padding: 20px;
+}
+
+.buscador {
+  gap: 8px;
+  width: min(410px, 100%);
+  color: var(--muted);
+  padding: 0 12px;
+  border: 1px solid var(--borde);
+  border-radius: 9px;
+
+  &:focus-within {
+    border-color: var(--primario);
+    box-shadow: 0 0 0 3px #18191a1f;
+  }
+
+  input {
+    flex: 1;
+    min-width: 0;
+    height: 40px;
+    border: 0;
+    background: transparent;
+    outline: none;
+    color: var(--texto);
+    font: inherit;
+    font-size: 14px;
+  }
+
+  button {
+    display: flex;
+    color: inherit;
+    border: none;
+    background: none;
+    padding: 6px;
+    cursor: pointer;
+  }
+}
+
+.aviso-error {
+  margin: 0 20px 20px;
+}
+
+.estado {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  padding: 68px 20px;
+  color: var(--muted);
+  text-align: center;
+
+  strong {
+    color: var(--texto);
+  }
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+  text-align: left;
+  border-block: 1px solid var(--borde);
+  padding: 17px 12px;
+  font-weight: 500;
+
+  &:first-child {
+    padding-left: 20px;
+  }
+  &:last-child {
+    padding-right: 20px;
+  }
+}
+
+thead th {
+  background: var(--fondo);
+  color: var(--muted);
+  white-space: nowrap;
+  font-size: 13px;
+  padding-block: 12px;
+  font-weight: 600;
+}
+
+tbody tr:hover {
+  background: #fafafa;
+}
+
+.guia {
+  white-space: nowrap;
+  font-weight: 750;
+}
+
+time,
+small {
+  display: block;
+  margin-top: 3px;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 13px;
+}
+
+.lugar {
+  overflow-wrap: anywhere;
+  font-weight: 650;
+  max-width: 230px;
+}
+
+.numero {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.acciones {
+  width: 1%;
+  div {
+    gap: 6px;
+  }
+}
+
+.acciones .boton,
+nav .boton {
+  padding: 7px 10px;
+  min-height: 34px;
+  font-size: 13px;
+  gap: 6px;
+}
+
+footer {
+  font-size: 13px;
+  color: var(--muted);
+  padding-block: 14px;
+}
+
+@media (max-width: 1050px) {
+  table,
+  tbody,
+  tr,
+  td,
+  th {
+    display: block;
+  }
+  thead {
+    display: none;
+  }
+
+  tr {
+    border-block: 1px solid var(--borde);
+    padding: 16px 20px;
+
+    & + tr {
+      border-top: 0;
+    }
+  }
+
+  .guia,
+  td[data-campo],
+  .acciones {
+    display: block;
+    max-width: none;
+    width: 100%;
+    text-align: right;
+    border: 0;
+    padding: 6px 0;
+    overflow: hidden;
+  }
+
+  td::before {
+    content: attr(data-campo);
+    float: left;
+    color: var(--muted);
+    font-weight: 500;
+    margin-right: 10px;
+  }
+
+  .guia:first-child {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-left: 0;
+    padding-top: 0;
+    font-size: 16px;
+    span::before {
+      content: 'Guía ';
+    }
+    time {
+      margin: 0;
+    }
+  }
+
+  .acciones:last-child {
+    padding: 10px 0 0;
+  }
+  .acciones .boton {
+    flex: 1;
+    min-height: 40px;
+  }
+}
+
+@media (max-width: 560px) {
+  .herramientas,
+  footer,
+  tr {
+    padding-inline: 13px;
+  }
+  .actualizar {
+    padding-inline: 12px;
+  }
+  .actualizar span {
+    display: none;
+  }
+  .buscador {
+    min-width: 0;
+    padding-inline: 8px;
+  }
+  .buscador input {
+    font-size: 13px;
+  }
+  nav {
+    gap: 6px;
+  }
+}

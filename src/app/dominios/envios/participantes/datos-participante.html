@@ -1,0 +1,64 @@
+<div class="datos" [formGroup]="formulario()">
+  @for (campo of campos; track campo.clave) {
+    @let clave = campo.clave;
+    @let id = prefijo() + '-' + clave;
+    @let mensaje = error(clave);
+    <div class="campo" [class.direccion]="clave === 'direccion'">
+      <label [for]="id">
+        {{ campo.etiqueta }}
+        @if (!campo.opcional) {
+          <span class="obligatorio" aria-hidden="true">*</span>
+        }
+      </label>
+
+      @switch (clave) {
+        @case ('tipoDocumento') {
+          <select
+            [id]="id"
+            [formControlName]="clave"
+            aria-required="true"
+            [attr.aria-invalid]="!!mensaje"
+            [attr.aria-describedby]="mensaje ? id + '-error' : null"
+          >
+            @for (tipo of tipos; track tipo) {
+              <option [value]="tipo">{{ tipo }}</option>
+            }
+          </select>
+        }
+        @case ('idCiudad') {
+          <select
+            [id]="id"
+            [formControlName]="clave"
+            [class.sin-seleccion]="!formulario().controls.idCiudad.value"
+            aria-required="true"
+            [attr.aria-invalid]="!!mensaje"
+            [attr.aria-describedby]="mensaje ? id + '-error' : null"
+          >
+            <option [ngValue]="null" disabled>Seleccione ciudad</option>
+            @for (ciudad of ciudades(); track ciudad.idCiudad) {
+              <option [ngValue]="ciudad.idCiudad">{{ ciudad.nombre }}</option>
+            }
+          </select>
+        }
+        @default {
+          <input
+            [id]="id"
+            [type]="clave === 'telefono' ? 'tel' : 'text'"
+            [formControlName]="clave"
+            [appFormato]="formato(clave)"
+            [attr.inputmode]="teclado(clave)"
+            [attr.maxlength]="campo.maximo"
+            [placeholder]="campo.ejemplo ?? 'Opcional'"
+            autocomplete="off"
+            [attr.aria-required]="!campo.opcional"
+            [attr.aria-invalid]="!!mensaje"
+            [attr.aria-describedby]="mensaje ? id + '-error' : null"
+          />
+        }
+      }
+      @if (mensaje) {
+        <span class="error-campo" [id]="id + '-error'" role="alert">{{ mensaje }}</span>
+      }
+    </div>
+  }
+</div>

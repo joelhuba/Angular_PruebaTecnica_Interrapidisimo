@@ -1,0 +1,94 @@
+@let valor = estado.liquidacion();
+@let parametros = estado.parametros();
+<aside class="tarjeta">
+  <header>
+    <h2><app-icono nombre="calculator" [tamano]="21" /> Liquidación</h2>
+    <button
+      type="button"
+      title="Actualizar tarifas"
+      aria-label="Actualizar tarifas"
+      (click)="estado.actualizar()"
+      [disabled]="!parametros || estado.guardando() || estado.verificando()"
+    >
+      <app-icono nombre="refresh-cw" [class.girando]="estado.verificando()" [tamano]="16" />
+    </button>
+  </header>
+  <div class="interior">
+    <dl>
+      <div>
+        <dt>Volumen</dt>
+        <dd>{{ estado.volumen() == null ? '—' : (estado.volumen() | number: '1.3-9') + ' m³' }}</dd>
+      </div>
+      <div>
+        <dt>Valor bruto</dt>
+        <dd>{{ valor?.valorBruto | monedaCop }}</dd>
+      </div>
+      <div>
+        <dt>
+          Recargo
+          @if (valor) {
+            ({{ valor.porcentajeRecargo | number: '1.0-6' }} %)
+          }
+        </dt>
+        <dd>{{ valor?.recargo | monedaCop }}</dd>
+      </div>
+      <div class="subtotal">
+        <dt>Subtotal</dt>
+        <dd>{{ valor?.subtotal | monedaCop }}</dd>
+      </div>
+      <div>
+        <dt>
+          IVA
+          @if (parametros) {
+            ({{ valor?.porcentajeIva ?? parametros.porcentajeIva | number: '1.0-6' }} %)
+          }
+        </dt>
+        <dd>{{ valor?.iva | monedaCop }}</dd>
+      </div>
+    </dl>
+    <div class="total" aria-live="polite">
+      <div>Total a pagar <span>COP</span></div>
+      <strong>{{ valor?.total | monedaCop }}</strong>
+    </div>
+    @if (estado.cambioTarifa()) {
+      <p class="cambio" role="alert">
+        La tarifa cambió. Revisa el nuevo total y confirma de nuevo.
+      </p>
+    }
+    @if (estado.rechazo()) {
+      <p class="aviso-error" role="alert">{{ estado.rechazo() }}</p>
+    }
+    @if (estado.errorVenta()) {
+      <p class="aviso-error" role="alert">{{ estado.errorVenta() }}</p>
+    }
+    <button type="submit" class="boton primario" [disabled]="!estado.lista()">
+      @if (estado.guardando()) {
+        Registrando…
+      } @else if (estado.verificando()) {
+        Verificando tarifa…
+      } @else {
+        Confirmar venta <app-icono nombre="arrow-right" [tamano]="18" />
+      }
+    </button>
+    @if (!valor && !estado.rechazo()) {
+      <p class="pista">
+        {{
+          estado.cargando()
+            ? 'Consultando tarifas…'
+            : 'Completa los datos del paquete para calcular el total.'
+        }}
+      </p>
+    }
+  </div>
+</aside>
+@if (parametros) {
+  <div class="limites">
+    <h3><app-icono nombre="box" [tamano]="17" /> Límites de admisión</h3>
+    <p>
+      Volumen máximo <b>{{ parametros.volumenMaximo | number: '1.0-6' }} m³</b>
+    </p>
+    <p>
+      Valor declarado <b>{{ parametros.valorDeclaradoMaximo | monedaCop }}</b>
+    </p>
+  </div>
+}

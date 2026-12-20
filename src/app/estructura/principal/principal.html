@@ -1,0 +1,21 @@
+<header class="no-imprimir">
+  <div class="ancho superior">
+    <a routerLink="/envios/registro" aria-label="Inter Rapidísimo · Inicio"><app-marca /></a>
+    <nav aria-label="Principal">
+      <a routerLink="/envios/registro" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="package-plus" [tamano]="18" /> Nuevo envío
+      </a>
+      <a routerLink="/reportes/ventas" routerLinkActive="activo" ariaCurrentWhenActive="page">
+        <app-icono nombre="chart-column" [tamano]="18" /> Reporte de ventas
+      </a>
+    </nav>
+    <div class="sesion">
+      <span class="avatar"><app-icono nombre="user-round" [tamano]="17" /></span>
+      <span class="usuario">{{ sesion.usuario() }}</span>
+      <button aria-label="Cerrar sesión" title="Cerrar sesión" (click)="sesion.cerrar()">
+        <app-icono nombre="log-out" [tamano]="19" />
+      </button>
+    </div>
+  </div>
+</header>
+<main class="ancho"><router-outlet /></main>

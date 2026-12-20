@@ -1,0 +1,145 @@
+aside {
+  overflow: hidden;
+}
+header,
+h2,
+dl > div,
+.total > div,
+.limites p,
+h3 {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+header,
+dl > div,
+.total > div,
+.limites p {
+  justify-content: space-between;
+}
+header {
+  padding: 16px 20px 16px 24px;
+  color: white;
+  background: var(--primario);
+}
+header button {
+  background: none;
+  display: flex;
+  border: none;
+  padding: 7px;
+  border-radius: 6px;
+}
+header button:hover {
+  background: #ffffff20;
+}
+.interior {
+  padding: 22px;
+}
+dl,
+dd {
+  margin: 0;
+}
+dl {
+  display: grid;
+  gap: 15px;
+  color: var(--muted);
+  font-size: 14px;
+}
+dd,
+.subtotal {
+  color: var(--texto);
+  font-weight: 650;
+  font-variant-numeric: tabular-nums;
+}
+.subtotal {
+  border-top: 1px dashed var(--borde);
+  padding-top: 15px;
+}
+.total {
+  margin-top: 20px;
+  padding: 15px 17px;
+  color: var(--texto);
+  background: var(--fondo);
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 650;
+}
+.total span {
+  font-size: 12px;
+  color: var(--muted);
+}
+.total strong {
+  display: block;
+  font: 800 28px var(--titulo);
+  letter-spacing: -1.1px;
+  margin-top: 4px;
+  overflow-wrap: anywhere;
+}
+.primario {
+  width: 100%;
+  min-height: 48px;
+  font-size: 15px;
+  margin-top: 20px;
+}
+.pista {
+  font-size: 13px;
+  text-align: center;
+  color: var(--muted);
+  margin: 12px 6px 0;
+}
+.aviso-error,
+.cambio {
+  margin-top: 14px;
+  font-size: 13px;
+}
+.cambio {
+  background: #fff6df;
+  color: #79520e;
+  padding: 12px;
+  border-radius: 8px;
+}
+.limites {
+  padding: 20px 14px;
+  color: var(--muted);
+  font-size: 13px;
+}
+.limites p {
+  margin-top: 9px;
+}
+h3 {
+  font-size: 14px;
+  color: var(--texto);
+  letter-spacing: -0.1px;
+  margin-bottom: 13px;
+}
+@media (min-width: 800px) and (max-width: 1210px) {
+  .interior {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px 38px;
+    align-items: center;
+  }
+  dl {
+    grid-row: 1/6;
+    gap: 8px;
+  }
+  .total,
+  .primario,
+  .pista,
+  .aviso-error,
+  .cambio {
+    grid-column: 2;
+    margin: 0;
+  }
+  .limites {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  .limites p,
+  h3 {
+    margin: 0;
+  }
+}
