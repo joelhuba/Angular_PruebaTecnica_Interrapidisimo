@@ -4,19 +4,27 @@ Frontend de la prueba técnica en Angular 22 con componentes standalone, TypeScr
 
 ## Ejecución local
 
-Los dos repositorios se ubican en carpetas hermanas. Los comandos siguientes parten de la carpeta de este frontend, cada bloque en una terminal diferente.
+Clone este repositorio y [el backend](https://github.com/joelhuba/DOTNET_Servicios_Hex_PruebaTecnicaInterrapidisimo_) en la misma carpeta, conservando sus nombres. Abra dos terminales de PowerShell en la carpeta del frontend. Use la primera para la API y la segunda para Angular.
 
 ### 1. API y base de datos
 
-Se necesitan el SDK de .NET 10 y MySQL. Con MySQL Server instalado, escriba la contraseña de `root` en `PruebaTecnica.Api/.env` del backend. Sin una instalación local, ejecute antes `docker compose up -d --wait mysql` desde esa carpeta. La API crea la base, aplica las migraciones e inserta los datos iniciales que falten. El README del backend detalla la configuración y las pruebas de integración.
+Se necesitan el SDK de .NET 10 y MySQL 8.0 u 8.4. Si usa Docker, siga primero los [pasos para iniciar MySQL](https://github.com/joelhuba/DOTNET_Servicios_Hex_PruebaTecnicaInterrapidisimo_#ejecución-local-con-mysql) desde la carpeta del backend en otra terminal.
+
+En `PruebaTecnica.Api/.env` del backend, complete `User ID` y `Password` en `ConnectionStrings__Logistica` con sus credenciales de MySQL. Para crear el operador de prueba en una base nueva, complete también esta línea antes del primer arranque.
+
+```dotenv
+DatosIniciales__Contrasena=DemoInter_2026!
+```
+
+Desde la primera terminal, inicie la API. La carpeta del backend termina en un guion bajo.
 
 ```powershell
-Set-Location ..\DOTNET_Servicios_Hex_PruebaTecnicaInterrapidisimo
+Set-Location ..\DOTNET_Servicios_Hex_PruebaTecnicaInterrapidisimo_
 dotnet restore .\PruebaTecnica.sln
 dotnet run --project .\PruebaTecnica.Api
 ```
 
-Verifique [Swagger](http://localhost:5184/swagger/index.html). La API local atiende en `http://localhost:5184/api/v1` y permite el origen `http://localhost:4200`.
+La API aplica las migraciones y carga los datos que falten. Verifique [Swagger](http://localhost:5184/swagger/index.html) y deje la API en ejecución. La API local atiende en `http://localhost:5184/api/v1` y permite el origen `http://localhost:4200`.
 
 ### 2. Cliente Angular
 
@@ -27,7 +35,13 @@ npm ci
 npm start
 ```
 
-Abra [la aplicación](http://localhost:4200). Las credenciales iniciales de desarrollo son **operador** y **Logistica.2026!**. Si el operador ya existe en la base, conserva su contraseña actual.
+Abra [la aplicación](http://localhost:4200) e inicie sesión con las credenciales de prueba local del paso 1.
+
+| Usuario | Contraseña de prueba |
+| --- | --- |
+| `operador` | `DemoInter_2026!` |
+
+Si `operador` ya existía, use su contraseña actual. La carga inicial conserva las cuentas existentes.
 
 ### 3. Pruebas y compilación
 
@@ -36,7 +50,7 @@ npm test -- --watch=false
 npm run build
 ```
 
-Las pruebas de Angular se ejecutan con Vitest y no requieren MySQL. Cubren formularios, entradas de teclado y pegado, reglas tarifarias, autenticación, guardas, interceptores, cambios de precio al confirmar la venta, reportes y documentos. Para ejecutar también las del backend, use `dotnet test .\PruebaTecnica.sln -c Release` desde su propia carpeta.
+Las pruebas de Angular se ejecutan con Vitest y no requieren MySQL. Cubren formularios, entradas de teclado y pegado, reglas tarifarias, autenticación, guardas, interceptores, cambios de precio al confirmar la venta, reportes y documentos. Para probar la API, consulte la [configuración de las pruebas unitarias y de integración](https://github.com/joelhuba/DOTNET_Servicios_Hex_PruebaTecnicaInterrapidisimo_#pruebas-y-migraciones).
 
 ## Recorrido de verificación
 
@@ -60,7 +74,7 @@ El diseño combina DDD y Feature-First. Se agrupa el código según el flujo de 
 
 | Carpeta dentro de `src/app` | Responsabilidad |
 | --- | --- |
-| `dominios/autenticacion` | Inicio de sesión, estado en memoria, guardas y JWT para la API configurada. |
+| `dominios/autenticacion` | Inicio de sesión, estado con Signals, persistencia en `sessionStorage`, guardas e interceptor JWT. |
 | `dominios/envios` | Registro, participantes, paquete, liquidación y confirmación de la venta. |
 | `dominios/documentos` | Consulta por remesa y vistas de impresión de la guía y la factura histórica. |
 | `dominios/reportes` | Listado de ventas con búsqueda y paginación local. |
@@ -68,7 +82,7 @@ El diseño combina DDD y Feature-First. Se agrupa el código según el flujo de 
 | `compartido` | Controles de entrada, moneda colombiana, iconos y marca. |
 | `estructura` | Navegación y distribución común de las pantallas privadas. |
 
-- **Sesión.** El JWT se conserva en memoria. Recargar la pestaña requiere volver a iniciar sesión. El guard conserva la ruta solicitada. La expiración o un HTTP 401 de la API cierran la sesión. Los errores de credenciales se muestran en la pantalla de acceso.
+- **Sesión.** Angular guarda el JWT y su vencimiento en `sessionStorage`. Al recargar la misma pestaña, recupera la sesión si sigue vigente. Al cerrar la pestaña se borra la sesión. Si el token expira o la API responde HTTP 401 a una solicitud autenticada de la sesión actual, Angular elimina los datos y vuelve al inicio de sesión. Los errores de credenciales se muestran en la pantalla de acceso.
 - **Tarifas.** Los parámetros vienen de `GET /parametros`. Las funciones puras usan decimal.js para redondear importes al centavo. Los Signals mantienen el estado, `computed` recalcula el volumen y la tarifa, y `effect` cancela la cotización pendiente al editar el paquete. El botón de actualización y el regreso a la ventana refrescan los parámetros.
 - **Venta.** Solo se habilita la confirmación al recibir una cotización válida de la API. Se envían los datos capturados y `totalEsperado`. El backend vuelve a liquidar. Ante un HTTP 409 se muestra el cambio y se solicita otra confirmación. Los errores HTTP 400 se asocian al campo por la ruta de `errors`.
 - **Impresión.** Las vistas consultan los datos históricos de cada remesa y tienen estilos específicos para papel. Cambiar las tarifas no modifica los documentos ya emitidos.
